@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MP3 to AAC Converter</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:rgba(19,27,46,.82);--line:rgba(148,163,184,.17);--muted:#9aa8c0;--text:#edf3ff;--accent:#8b9cff;--accent2:#55d6be}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1d2a50 0,transparent 42%),radial-gradient(ellipse at 90% 85%,#123b43 0,transparent 38%),var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);padding:32px 16px}
+.wrap{max-width:900px;margin:auto}.top{display:flex;align-items:center;gap:14px;margin:8px 0 28px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#8494ff,#4bd4c0);display:grid;place-items:center;color:#07111d;font-size:23px;font-weight:900;box-shadow:0 8px 30px #657bff40}.top h1{font-size:clamp(22px,4vw,30px);margin:0}.top p{color:var(--muted);margin:5px 0 0;font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 24px 80px #0005;backdrop-filter:blur(18px)}
+.drop{border:1.5px dashed #7183b8;border-radius:19px;padding:38px 18px;text-align:center;background:#8294ff09;transition:.2s;cursor:pointer}.drop.drag{border-color:var(--accent2);background:#55d6be12;transform:scale(1.01)}.drop .music{font-size:38px}.drop h2{font-size:18px;margin:12px 0 6px}.drop p{color:var(--muted);font-size:13px;margin:0 0 17px}
+button,.filebtn{border:0;border-radius:12px;padding:11px 17px;background:linear-gradient(110deg,#8795ff,#62d9c3);color:#08111d;font-weight:750;cursor:pointer;font-size:14px}button:disabled{opacity:.42;cursor:not-allowed}.secondary{background:#26334e;color:#e6edff;border:1px solid var(--line)}input[type=file]{display:none}
+.settings{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:20px 0}.setting{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.setting select{background:#111a2c;color:var(--text);border:1px solid var(--line);padding:9px 12px;border-radius:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}.status{font-size:13px;color:var(--muted);min-height:20px;margin-top:12px}.list{margin-top:22px;display:grid;gap:10px}.item{background:#0c1424a8;border:1px solid var(--line);border-radius:15px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.fname{font-weight:650;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:5px}.right{display:flex;align-items:center;gap:10px}.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#26334e;color:#c7d2fe}.done{background:#123a35;color:#75ead2}.error{background:#49242d;color:#ffabb7}.bar{height:5px;background:#26334e;border-radius:9px;overflow:hidden;margin-top:10px}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8795ff,#62d9c3);transition:width .15s}.small{padding:8px 11px;font-size:12px}.foot{color:#8290aa;font-size:12px;line-height:1.6;margin:18px 2px 0}.foot strong{color:#cbd5e1}
+@media(max-width:560px){body{padding:20px 12px}.item{grid-template-columns:1fr}.right{justify-content:space-between}.settings{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="logo">♪</div><div><h1>MP3 → AAC Converter</h1><p>Chuyển đổi âm thanh ngay trên thiết bị của bạn</p></div></header>
+  <main class="panel">
+    <div class="drop" id="drop">
+      <div class="music">🎵</div><h2>Thả file MP3 vào đây</h2>
+      <p>Hoặc chọn file từ thiết bị · Hỗ trợ chuyển đổi nhiều file</p>
+      <label class="filebtn" for="picker">＋ Chọn file MP3</label>
+      <input id="picker" type="file" accept=".mp3,audio/mpeg" multiple>
+    </div>
+    <div class="settings">
+      <label class="setting">Bitrate
+        <select id="bitrate"><option value="128k">128 kbps</option><option value="160k">160 kbps</option><option value="192k" selected>192 kbps</option><option value="256k">256 kbps</option><option value="320k">320 kbps</option></select>
+      </label>
+      <label class="setting">Kênh âm thanh
+        <select id="channels"><option value="2" selected>Stereo</option><option value="1">Mono</option></select>
+      </label>
+    </div>
+    <div class="actions">
+      <button id="convert" disabled>Chuyển đổi AAC</button>
+      <button id="downloadAll" class="secondary" disabled>Tải tất cả AAC</button>
+      <button id="clear" class="secondary" disabled>Xóa danh sách</button>
+    </div>
+    <div class="status" id="status">Đang chờ file MP3.</div>
+    <div class="list" id="list"></div>
+  </main>
+  <p class="foot"><strong>Riêng tư:</strong> File được xử lý ngay trong trình duyệt, không tải lên máy chủ. Lần đầu cần Internet để tải bộ máy FFmpeg; sau đó quá trình chuyển đổi diễn ra trên thiết bị. Đầu ra là AAC định dạng ADTS (.aac).</p>
+</div>
+<script type="module">
+import { FFmpeg } from 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js';
+import { toBlobURL } from 'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js';
+
+const $ = id => document.getElementById(id);
+const picker=$('picker'), drop=$('drop'), list=$('list'), status=$('status');
+let files=[], outputs=[], ffmpeg=null, loaded=false, busy=false;
+
+const fmt = n => {if(!Number.isFinite(n))return '—';const u=['B','KB','MB','GB'];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return `${n.toFixed(i?1:0)} ${u[i]}`};
+const safeName = s => s.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_');
+function render(){
+  list.innerHTML='';
+  files.forEach((f,i)=>{
+    const out=outputs[i], el=document.createElement('div');el.className='item';
+    const left=document.createElement('div');
+    const name=document.createElement('div');name.className='fname';name.textContent=f.name;
+    const meta=document.createElement('div');meta.className='meta';meta.textContent=`MP3 · ${fmt(f.size)}${out?.blob?`  →  AAC · ${fmt(out.blob.size)}`:''}`;
+    const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('i');fill.style.width=(out?.progress||0)+'%';bar.append(fill);
+    left.append(name,meta,bar);
+    const right=document.createElement('div');right.className='right';
+    const pill=document.createElement('span');pill.className='pill '+(out?.error?'error':out?.blob?'done':'');pill.textContent=out?.error?'Lỗi':out?.blob?'Hoàn tất':out?.working?'Đang xử lý':out?.progress?`${out.progress}%`:'Chờ';
+    right.append(pill);
+    if(out?.blob){const a=document.createElement('a');a.href=URL.createObjectURL(out.blob);a.download=out.name;a.textContent='Tải AAC';a.className='filebtn small';a.style.textDecoration='none';right.append(a)}
+    el.append(left,right);list.append(el);
+  });
+  $('convert').disabled=!files.length||busy;
+  $('clear').disabled=!files.length||busy;
+  $('downloadAll').disabled=!outputs.some(x=>x?.blob)||busy;
+}
+function addFiles(fileList){
+  const incoming=[...fileList].filter(f=>f.name.toLowerCase().endsWith('.mp3')||f.type==='audio/mpeg');
+  if(!incoming.length){status.textContent='Không tìm thấy file MP3 hợp lệ.';return}
+  for(const f of incoming){files.push(f);outputs.push(null)}
+  status.textContent=`Đã thêm ${incoming.length} file MP3.`;render();
+}
+picker.addEventListener('change',e=>{addFiles(e.target.files);picker.value=''});
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+drop.addEventListener('click',e=>{if(e.target===drop||e.target.closest('.music')||e.target.tagName==='H2'||e.target.tagName==='P')picker.click()});
+
+async function loadEngine(){
+  if(loaded)return;
+  status.textContent='Đang tải FFmpeg lần đầu, vui lòng đợi...';
+  if(!ffmpeg)ffmpeg=new FFmpeg();
+  ffmpeg.on('progress',({progress})=>{
+    if(!busy)return;
+    const i=files.findIndex((f,j)=>outputs[j]?.working);
+    if(i>=0){outputs[i].progress=Math.max(0,Math.min(99,Math.round(progress*100)));render()}
+  });
+  const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+  await ffmpeg.load({coreURL:await toBlobURL(`${base}/ffmpeg-core.js`,'text/javascript'),wasmURL:await toBlobURL(`${base}/ffmpeg-core.wasm`,'application/wasm')});
+  loaded=true;
+}
+$('convert').addEventListener('click',async()=>{
+  if(busy||!files.length)return;
+  busy=true;render();
+  try{
+    await loadEngine();
+    for(let i=0;i<files.length;i++){
+      if(outputs[i]?.blob)continue;
+      const f=files[i], input=`input_${i}.mp3`, output=`output_${i}.aac`;
+      outputs[i]={working:true,progress:0};status.textContent=`Đang chuyển ${i+1}/${files.length}: ${f.name}`;render();
+      try{
+        await ffmpeg.writeFile(input,new Uint8Array(await f.arrayBuffer()));
+        const args=['-i',input,'-vn','-c:a','aac','-b:a',$('bitrate').value,'-ac',$('channels').value,'-f','adts',output];
+        await ffmpeg.exec(args);
+        const data=await ffmpeg.readFile(output);
+        outputs[i]={blob:new Blob([data],{type:'audio/aac'}),name:safeName(f.name)+'.aac',progress:100};
+        await ffmpeg.deleteFile(input);await ffmpeg.deleteFile(output);
+      }catch(err){outputs[i]={error:String(err),progress:0};}
+      render();
+    }
+    const count=outputs.filter(x=>x?.blob).length;
+    status.textContent=`Hoàn tất: ${count}/${files.length} file đã chuyển đổi.`;
+  }catch(err){status.textContent='Không thể khởi động FFmpeg: '+(err?.message||err);console.error(err)}
+  finally{busy=false;render()}
+});
+$('downloadAll').addEventListener('click',()=>{
+  outputs.forEach(o=>{if(o?.blob){const url=URL.createObjectURL(o.blob),a=document.createElement('a');a.href=url;a.download=o.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}});
+});
+$('clear').addEventListener('click',()=>{files=[];outputs=[];list.innerHTML='';status.textContent='Đã xóa danh sách.';render()});
+render();
+</script>
+</body>
+</html>
