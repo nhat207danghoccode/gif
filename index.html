@@ -3,130 +3,241 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MP3 to AAC Converter</title>
+<title>MP3 → AAC | Tool Cloud</title>
 <style>
-:root{color-scheme:dark;--bg:#090d18;--panel:rgba(19,27,46,.82);--line:rgba(148,163,184,.17);--muted:#9aa8c0;--text:#edf3ff;--accent:#8b9cff;--accent2:#55d6be}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1d2a50 0,transparent 42%),radial-gradient(ellipse at 90% 85%,#123b43 0,transparent 38%),var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);padding:32px 16px}
-.wrap{max-width:900px;margin:auto}.top{display:flex;align-items:center;gap:14px;margin:8px 0 28px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#8494ff,#4bd4c0);display:grid;place-items:center;color:#07111d;font-size:23px;font-weight:900;box-shadow:0 8px 30px #657bff40}.top h1{font-size:clamp(22px,4vw,30px);margin:0}.top p{color:var(--muted);margin:5px 0 0;font-size:14px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 24px 80px #0005;backdrop-filter:blur(18px)}
-.drop{border:1.5px dashed #7183b8;border-radius:19px;padding:38px 18px;text-align:center;background:#8294ff09;transition:.2s;cursor:pointer}.drop.drag{border-color:var(--accent2);background:#55d6be12;transform:scale(1.01)}.drop .music{font-size:38px}.drop h2{font-size:18px;margin:12px 0 6px}.drop p{color:var(--muted);font-size:13px;margin:0 0 17px}
-button,.filebtn{border:0;border-radius:12px;padding:11px 17px;background:linear-gradient(110deg,#8795ff,#62d9c3);color:#08111d;font-weight:750;cursor:pointer;font-size:14px}button:disabled{opacity:.42;cursor:not-allowed}.secondary{background:#26334e;color:#e6edff;border:1px solid var(--line)}input[type=file]{display:none}
-.settings{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:20px 0}.setting{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.setting select{background:#111a2c;color:var(--text);border:1px solid var(--line);padding:9px 12px;border-radius:10px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}.status{font-size:13px;color:var(--muted);min-height:20px;margin-top:12px}.list{margin-top:22px;display:grid;gap:10px}.item{background:#0c1424a8;border:1px solid var(--line);border-radius:15px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.fname{font-weight:650;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:5px}.right{display:flex;align-items:center;gap:10px}.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#26334e;color:#c7d2fe}.done{background:#123a35;color:#75ead2}.error{background:#49242d;color:#ffabb7}.bar{height:5px;background:#26334e;border-radius:9px;overflow:hidden;margin-top:10px}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8795ff,#62d9c3);transition:width .15s}.small{padding:8px 11px;font-size:12px}.foot{color:#8290aa;font-size:12px;line-height:1.6;margin:18px 2px 0}.foot strong{color:#cbd5e1}
-@media(max-width:560px){body{padding:20px 12px}.item{grid-template-columns:1fr}.right{justify-content:space-between}.settings{align-items:flex-start;flex-direction:column}}
+:root{color-scheme:dark;--bg:#090d18;--panel:#121a2b;--line:#26344d;--muted:#9ba9c2;--text:#eef4ff;--accent:#7c9cff;--accent2:#6ee7d2;--danger:#ff7889}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1b2a50 0,transparent 42%),radial-gradient(ellipse at 90% 100%,#123c43 0,transparent 38%),var(--bg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);display:grid;place-items:center;padding:24px}
+.app{width:min(760px,100%)}
+header{text-align:center;margin-bottom:24px}
+.logo{width:58px;height:58px;border-radius:18px;margin:0 auto 14px;display:grid;place-items:center;background:linear-gradient(135deg,#7896ff,#56d9c7);color:#07111f;font-size:25px;font-weight:900;box-shadow:0 12px 35px #557aff44}
+h1{font-size:clamp(25px,5vw,36px);margin:0 0 6px;letter-spacing:-.8px}
+.sub{color:var(--muted);margin:0}
+.panel{background:#111a2bdc;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 22px 70px #0006;backdrop-filter:blur(16px)}
+label{display:block;font-weight:650;margin:0 0 8px}
+input[type=password],input[type=text],select{width:100%;background:#0a1120;border:1px solid #2a3a57;border-radius:12px;color:var(--text);padding:12px 13px;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7c9cff20}
+.keyrow{display:flex;gap:8px}
+.keyrow input{flex:1;min-width:0}
+.smallbtn{border:1px solid var(--line);background:#1a2740;color:var(--text);border-radius:11px;padding:0 14px;cursor:pointer}
+.hint{color:var(--muted);font-size:12px;margin:7px 0 18px}
+.drop{border:1.5px dashed #465b80;border-radius:17px;background:#0c1424;padding:27px 16px;text-align:center;cursor:pointer;transition:.18s}
+.drop.drag{border-color:var(--accent2);background:#10252b}
+.drop strong{display:block;font-size:16px;margin:7px 0 3px}
+.drop span{color:var(--muted);font-size:13px}
+.fileicon{font-size:30px}
+.filename{margin-top:10px;color:var(--accent2);overflow-wrap:anywhere;font-size:13px}
+.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+@media(max-width:520px){.settings{grid-template-columns:1fr}.panel{padding:16px}}
+.check{display:flex;align-items:center;gap:9px;margin:0;font-weight:500;color:#cbd6e9}
+.check input{accent-color:var(--accent);width:17px;height:17px}
+.primary{width:100%;border:0;border-radius:13px;padding:14px 18px;background:linear-gradient(100deg,#7896ff,#5bdcc8);color:#07111e;font:750 15px system-ui;cursor:pointer;transition:.15s}
+.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.primary:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.status{margin-top:17px;padding:13px 14px;border-radius:12px;background:#0b1322;border:1px solid var(--line);color:#cbd6e9;white-space:pre-wrap;overflow-wrap:anywhere;display:none}
+.status.error{border-color:#8c3b50;color:#ffb3bf}
+.status.success{border-color:#28685f;color:#9ff2dc}
+.progress{height:6px;background:#253149;border-radius:99px;overflow:hidden;margin-top:10px;display:none}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#7896ff,#6ee7d2);transition:width .3s}
+.foot{color:#8291aa;font-size:12px;text-align:center;margin:16px 4px 0}
+a{color:#9bb2ff}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top"><div class="logo">♪</div><div><h1>MP3 → AAC Converter</h1><p>Chuyển đổi âm thanh ngay trên thiết bị của bạn</p></div></header>
-  <main class="panel">
-    <div class="drop" id="drop">
-      <div class="music">🎵</div><h2>Thả file MP3 vào đây</h2>
-      <p>Hoặc chọn file từ thiết bị · Hỗ trợ chuyển đổi nhiều file</p>
-      <label class="filebtn" for="picker">＋ Chọn file MP3</label>
-      <input id="picker" type="file" accept=".mp3,audio/mpeg" multiple>
-    </div>
-    <div class="settings">
-      <label class="setting">Bitrate
-        <select id="bitrate"><option value="128k">128 kbps</option><option value="160k">160 kbps</option><option value="192k" selected>192 kbps</option><option value="256k">256 kbps</option><option value="320k">320 kbps</option></select>
-      </label>
-      <label class="setting">Kênh âm thanh
-        <select id="channels"><option value="2" selected>Stereo</option><option value="1">Mono</option></select>
-      </label>
-    </div>
-    <div class="actions">
-      <button id="convert" disabled>Chuyển đổi AAC</button>
-      <button id="downloadAll" class="secondary" disabled>Tải tất cả AAC</button>
-      <button id="clear" class="secondary" disabled>Xóa danh sách</button>
-    </div>
-    <div class="status" id="status">Đang chờ file MP3.</div>
-    <div class="list" id="list"></div>
-  </main>
-  <p class="foot"><strong>Riêng tư:</strong> File được xử lý ngay trong trình duyệt, không tải lên máy chủ. Lần đầu cần Internet để tải bộ máy FFmpeg; sau đó quá trình chuyển đổi diễn ra trên thiết bị. Đầu ra là AAC định dạng ADTS (.aac).</p>
-</div>
-<script type="module">
-import { FFmpeg } from 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js';
-import { toBlobURL } from 'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js';
+<main class="app">
+<header>
+  <div class="logo">♪</div>
+  <h1>MP3 <span style="color:#8fa9ff">→</span> AAC</h1>
+  <p class="sub">Chuyển đổi âm thanh trực tuyến bằng Tool Cloud API</p>
+</header>
+<section class="panel">
+  <label for="apiKey">Tool Cloud API Key</label>
+  <div class="keyrow">
+    <input id="apiKey" type="password" placeholder="Dán API Key (vn_sk_...)" autocomplete="off" spellcheck="false">
+    <button class="smallbtn" id="toggleKey" type="button">Hiện</button>
+  </div>
+  <p class="hint">Key chỉ được giữ tạm trong bộ nhớ trang hiện tại, không lưu vào localStorage.</p>
 
-const $ = id => document.getElementById(id);
-const picker=$('picker'), drop=$('drop'), list=$('list'), status=$('status');
-let files=[], outputs=[], ffmpeg=null, loaded=false, busy=false;
+  <label>Chọn file MP3</label>
+  <div class="drop" id="drop">
+    <div class="fileicon">📁</div>
+    <strong>Kéo thả MP3 vào đây</strong>
+    <span>hoặc nhấn để chọn file · tối đa 100 MB theo tài liệu API</span>
+    <div class="filename" id="filename">Chưa chọn tệp</div>
+  </div>
+  <input id="file" type="file" accept=".mp3,audio/mpeg,audio/mp3" hidden>
 
-const fmt = n => {if(!Number.isFinite(n))return '—';const u=['B','KB','MB','GB'];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return `${n.toFixed(i?1:0)} ${u[i]}`};
-const safeName = s => s.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_');
-function render(){
-  list.innerHTML='';
-  files.forEach((f,i)=>{
-    const out=outputs[i], el=document.createElement('div');el.className='item';
-    const left=document.createElement('div');
-    const name=document.createElement('div');name.className='fname';name.textContent=f.name;
-    const meta=document.createElement('div');meta.className='meta';meta.textContent=`MP3 · ${fmt(f.size)}${out?.blob?`  →  AAC · ${fmt(out.blob.size)}`:''}`;
-    const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('i');fill.style.width=(out?.progress||0)+'%';bar.append(fill);
-    left.append(name,meta,bar);
-    const right=document.createElement('div');right.className='right';
-    const pill=document.createElement('span');pill.className='pill '+(out?.error?'error':out?.blob?'done':'');pill.textContent=out?.error?'Lỗi':out?.blob?'Hoàn tất':out?.working?'Đang xử lý':out?.progress?`${out.progress}%`:'Chờ';
-    right.append(pill);
-    if(out?.blob){const a=document.createElement('a');a.href=URL.createObjectURL(out.blob);a.download=out.name;a.textContent='Tải AAC';a.className='filebtn small';a.style.textDecoration='none';right.append(a)}
-    el.append(left,right);list.append(el);
-  });
-  $('convert').disabled=!files.length||busy;
-  $('clear').disabled=!files.length||busy;
-  $('downloadAll').disabled=!outputs.some(x=>x?.blob)||busy;
-}
-function addFiles(fileList){
-  const incoming=[...fileList].filter(f=>f.name.toLowerCase().endsWith('.mp3')||f.type==='audio/mpeg');
-  if(!incoming.length){status.textContent='Không tìm thấy file MP3 hợp lệ.';return}
-  for(const f of incoming){files.push(f);outputs.push(null)}
-  status.textContent=`Đã thêm ${incoming.length} file MP3.`;render();
-}
-picker.addEventListener('change',e=>{addFiles(e.target.files);picker.value=''});
-['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
-['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
-drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
-drop.addEventListener('click',e=>{if(e.target===drop||e.target.closest('.music')||e.target.tagName==='H2'||e.target.tagName==='P')picker.click()});
+  <div class="settings">
+    <div><label for="bitrate">Bitrate</label>
+      <select id="bitrate"><option>64k</option><option>96k</option><option selected>128k</option><option>192k</option><option>256k</option><option>320k</option></select>
+    </div>
+    <div><label for="sampleRate">Sample rate</label>
+      <select id="sampleRate"><option value="22050">22050 Hz</option><option selected value="44100">44100 Hz</option><option value="48000">48000 Hz</option><option value="96000">96000 Hz</option></select>
+    </div>
+    <div><label for="channels">Kênh âm thanh</label>
+      <select id="channels"><option value="1">Mono (1)</option><option selected value="2">Stereo (2)</option></select>
+    </div>
+    <div style="display:flex;align-items:end;padding-bottom:11px">
+      <label class="check"><input id="normalize" type="checkbox"> Chuẩn hóa âm lượng</label>
+    </div>
+  </div>
+  <button class="primary" id="convert">Chuyển đổi sang AAC</button>
+  <div class="progress" id="progress"><div class="bar" id="bar"></div></div>
+  <div class="status" id="status" role="status"></div>
+</section>
+<p class="foot">API có thể tính phí credit theo tài khoản. Không đăng trang này công khai nếu đang nhập API Key cá nhân.</p>
+</main>
+<script>
+(() => {
+  const BASE = "https://www.tool-cloud.com";
+  const $ = id => document.getElementById(id);
+  let selectedFile = null;
+  let busy = false;
 
-async function loadEngine(){
-  if(loaded)return;
-  status.textContent='Đang tải FFmpeg lần đầu, vui lòng đợi...';
-  if(!ffmpeg)ffmpeg=new FFmpeg();
-  ffmpeg.on('progress',({progress})=>{
-    if(!busy)return;
-    const i=files.findIndex((f,j)=>outputs[j]?.working);
-    if(i>=0){outputs[i].progress=Math.max(0,Math.min(99,Math.round(progress*100)));render()}
-  });
-  const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
-  await ffmpeg.load({coreURL:await toBlobURL(`${base}/ffmpeg-core.js`,'text/javascript'),wasmURL:await toBlobURL(`${base}/ffmpeg-core.wasm`,'application/wasm')});
-  loaded=true;
-}
-$('convert').addEventListener('click',async()=>{
-  if(busy||!files.length)return;
-  busy=true;render();
-  try{
-    await loadEngine();
-    for(let i=0;i<files.length;i++){
-      if(outputs[i]?.blob)continue;
-      const f=files[i], input=`input_${i}.mp3`, output=`output_${i}.aac`;
-      outputs[i]={working:true,progress:0};status.textContent=`Đang chuyển ${i+1}/${files.length}: ${f.name}`;render();
-      try{
-        await ffmpeg.writeFile(input,new Uint8Array(await f.arrayBuffer()));
-        const args=['-i',input,'-vn','-c:a','aac','-b:a',$('bitrate').value,'-ac',$('channels').value,'-f','adts',output];
-        await ffmpeg.exec(args);
-        const data=await ffmpeg.readFile(output);
-        outputs[i]={blob:new Blob([data],{type:'audio/aac'}),name:safeName(f.name)+'.aac',progress:100};
-        await ffmpeg.deleteFile(input);await ffmpeg.deleteFile(output);
-      }catch(err){outputs[i]={error:String(err),progress:0};}
-      render();
+  function show(message, type="") {
+    const box = $("status");
+    box.style.display = "block";
+    box.className = "status " + type;
+    box.textContent = message;
+  }
+  function progress(value, visible=true) {
+    $("progress").style.display = visible ? "block" : "none";
+    $("bar").style.width = Math.max(0, Math.min(100, value)) + "%";
+  }
+  function setBusy(value) {
+    busy = value;
+    $("convert").disabled = value;
+    $("convert").textContent = value ? "Đang xử lý..." : "Chuyển đổi sang AAC";
+  }
+  function chooseFile(file) {
+    if (!file) return;
+    if (!/\.mp3$/i.test(file.name) && file.type !== "audio/mpeg") {
+      selectedFile = null;
+      $("filename").textContent = "Vui lòng chọn file MP3.";
+      show("Tệp không đúng định dạng MP3.", "error");
+      return;
     }
-    const count=outputs.filter(x=>x?.blob).length;
-    status.textContent=`Hoàn tất: ${count}/${files.length} file đã chuyển đổi.`;
-  }catch(err){status.textContent='Không thể khởi động FFmpeg: '+(err?.message||err);console.error(err)}
-  finally{busy=false;render()}
-});
-$('downloadAll').addEventListener('click',()=>{
-  outputs.forEach(o=>{if(o?.blob){const url=URL.createObjectURL(o.blob),a=document.createElement('a');a.href=url;a.download=o.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}});
-});
-$('clear').addEventListener('click',()=>{files=[];outputs=[];list.innerHTML='';status.textContent='Đã xóa danh sách.';render()});
-render();
+    if (file.size > 100 * 1024 * 1024) {
+      selectedFile = null;
+      $("filename").textContent = "File vượt quá 100 MB.";
+      show("Tệp vượt giới hạn 100 MB của API.", "error");
+      return;
+    }
+    selectedFile = file;
+    $("filename").textContent = `${file.name} · ${(file.size/1024/1024).toFixed(2)} MB`;
+    $("status").style.display = "none";
+    progress(0, false);
+  }
+  $("drop").addEventListener("click", () => $("file").click());
+  $("file").addEventListener("change", e => chooseFile(e.target.files[0]));
+  ["dragenter","dragover"].forEach(name => $("drop").addEventListener(name, e => {
+    e.preventDefault(); $("drop").classList.add("drag");
+  }));
+  ["dragleave","drop"].forEach(name => $("drop").addEventListener(name, e => {
+    e.preventDefault(); $("drop").classList.remove("drag");
+  }));
+  $("drop").addEventListener("drop", e => chooseFile(e.dataTransfer.files[0]));
+  $("toggleKey").addEventListener("click", () => {
+    const field = $("apiKey");
+    field.type = field.type === "password" ? "text" : "password";
+    $("toggleKey").textContent = field.type === "password" ? "Hiện" : "Ẩn";
+  });
+
+  async function readJson(response) {
+    const raw = await response.text();
+    let data;
+    try { data = JSON.parse(raw); }
+    catch { throw new Error(`Máy chủ trả về dữ liệu không phải JSON (HTTP ${response.status}). ${raw.slice(0,300)}`); }
+    if (!response.ok) {
+      const detail = data.message || data.error || data.detail || JSON.stringify(data);
+      throw new Error(`HTTP ${response.status}: ${detail}`);
+    }
+    return data;
+  }
+
+  async function convert() {
+    if (busy) return;
+    const key = $("apiKey").value.trim();
+    if (!key) return show("Hãy dán API Key Tool Cloud trước.", "error");
+    if (!selectedFile) return show("Hãy chọn một file MP3.", "error");
+
+    setBusy(true);
+    progress(8);
+    show("Đang tải MP3 lên Tool Cloud...");
+    try {
+      const form = new FormData();
+      form.append("file", selectedFile, selectedFile.name);
+      form.append("params", JSON.stringify({
+        output_format: "aac",
+        bitrate: $("bitrate").value,
+        sample_rate: Number($("sampleRate").value),
+        channels: Number($("channels").value),
+        normalize: $("normalize").checked
+      }));
+
+      const submitted = await readJson(await fetch(`${BASE}/api/v1/tools/mp3_to_aac_converter/run`, {
+        method: "POST",
+        headers: { "Authorization": `Bearer ${key}` },
+        body: form
+      }));
+      const taskId = submitted.task_id || submitted.task?.id;
+      if (!taskId) throw new Error("API không trả về task_id: " + JSON.stringify(submitted));
+
+      show("Đã nhận tác vụ. Đang chờ Tool Cloud xử lý...");
+      let task = null;
+      const started = Date.now();
+      while (Date.now() - started < 10 * 60 * 1000) {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        const data = await readJson(await fetch(`${BASE}/api/v1/tasks/${encodeURIComponent(taskId)}`, {
+          headers: { "Authorization": `Bearer ${key}` }
+        }));
+        task = data.task || data;
+        const state = String(task.status || "").toLowerCase();
+        if (state === "completed" || state === "complete" || state === "success") break;
+        if (state === "failed" || state === "cancelled" || state === "canceled") {
+          throw new Error(task.error || task.message || `Tác vụ ${state}.`);
+        }
+        const elapsed = Math.min(88, 15 + Math.floor((Date.now()-started)/10000)*3);
+        progress(elapsed);
+        show(`Tool Cloud đang xử lý... (${state || "đang chờ"})`);
+      }
+      if (!task || !["completed","complete","success"].includes(String(task.status || "").toLowerCase())) {
+        throw new Error("Đã chờ 10 phút nhưng tác vụ chưa hoàn tất. Bạn có thể kiểm tra lại trên Tool Cloud.");
+      }
+
+      const result = task.result || {};
+      const downloadUrl = result.download_url || task.download_url;
+      if (!downloadUrl) throw new Error("Tác vụ hoàn tất nhưng không có download_url trong phản hồi API.");
+      show("Đang tải file AAC về thiết bị...");
+      progress(95);
+      const fileResponse = await fetch(downloadUrl, {
+        headers: { "Authorization": `Bearer ${key}` }
+      });
+      if (!fileResponse.ok) throw new Error(`Không tải được file kết quả (HTTP ${fileResponse.status}).`);
+      const blob = await fileResponse.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objectUrl;
+      a.download = result.filename || (selectedFile.name.replace(/\.mp3$/i, "") + ".aac");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+      progress(100);
+      show(`Hoàn tất! Đã tải ${a.download || "file AAC"} về thiết bị.`, "success");
+    } catch (error) {
+      const msg = error && error.message ? error.message : String(error);
+      const corsHint = /failed to fetch|networkerror|load failed/i.test(msg)
+        ? "\n\nCó thể trình duyệt bị CORS chặn hoặc kết nối mạng gặp lỗi. HTML thuần không thể tự vượt CORS; khi đó cần proxy backend."
+        : "";
+      show("Không chuyển đổi được:\n" + msg + corsHint, "error");
+      progress(0, false);
+    } finally {
+      setBusy(false);
+    }
+  }
+  $("convert").addEventListener("click", convert);
+})();
 </script>
 </body>
 </html>
